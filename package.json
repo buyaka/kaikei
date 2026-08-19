@@ -1,0 +1,17 @@
+{
+  "name": "kaikei",
+  "private": true,
+  "packageManager": "pnpm@10.6.1",
+  "scripts": {
+    "api:dev": "pnpm --filter @kaikei/api start:dev",
+    "api:build": "pnpm --filter @kaikei/api build",
+    "api:start": "pnpm --filter @kaikei/api start:prod",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "pnpm --filter @kaikei/api prisma:migrate",
+    "db:seed": "pnpm --filter @kaikei/api prisma:seed",
+    "db:studio": "pnpm --filter @kaikei/api prisma:studio",
+    "functions": "bash scripts/system-functions.sh",
+    "client:web": "cd apps/client && flutter run -d chrome --web-port=8080",
+    "client:get": "cd apps/client && flutter pub get"
+  }
+}

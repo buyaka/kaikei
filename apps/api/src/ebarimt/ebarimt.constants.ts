@@ -1,0 +1,1 @@
+export const EBARIMT_ADAPTER = 'EBARIMT_ADAPTER';
