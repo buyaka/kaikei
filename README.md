@@ -1,14 +1,47 @@
 # Kaikei ERP
 
-Unicus-equivalent Mongolian cloud accounting ERP. Original branding. One API, one Flutter codebase for Web, Windows, macOS, iOS, and Android.
+Kaikei нь Монгол хэлээр ажилладаг үүлэн нягтлан бодох бүртгэлийн ERP юм. Нэг API, нэг Flutter кодоор **Web, Windows, macOS, iOS, Android** дээр ажиллана.
 
-## Stack
+Демо нэвтрэх: `admin@kaikei.mn` / `admin123`
 
-- API: NestJS + Prisma 7 + PostgreSQL
-- App: Flutter (Material 3, Riverpod, go_router)
-- Demo login: `admin@kaikei.mn` / `admin123`
+## Функцийн жагсаалт
 
-## Run
+| Модуль | Функц | Төлөв |
+| --- | --- | --- |
+| Нэвтрэлт, эрх | И-мэйл / нууц үгээр нэвтрэх, JWT, байгууллага, салбар, эрхийн хяналт (RBAC) | Бэлэн |
+| Хянах самбар | Хөрөнгө, өр төлбөр, өмч, цэвэр ашгийн хураангуй | Бэлэн |
+| Ерөнхий журнал | Нэг цонхоор бүртгэл (ерөнхий, мөнгө, бараа, ҮХ, борлуулалт, цалин, элэгдэл, үйлдвэрлэл, POS). Ноорог засах / устгах, батлах, цуцлах, хайх, шүүх, Excel, хэвлэх | Бэлэн |
+| Дансны төлөвлөгөө | Данс үүсгэх, засах, устгах | Бэлэн |
+| Тайлан | Гүйлгээ баланс, ерөнхий дэвтэр, санхүүгийн байдал, орлогын тайлан, өмчийн өөрчлөлт, мөнгөн гүйлгээ, зардлын тайлан, тодруулга, Excel экспорт | Бэлэн |
+| Туслах бүртгэл | Өглөг авлага, бараа материал, үндсэн хөрөнгө, цалингийн туслах. ҮХ элэгдүүлэлт | Бэлэн |
+| Цалин / цаг | Ажилтан, цаг бүртгэл (гарын авлага + CSV), цалин тооцох, НДШ, ХХОАТ, батлах | Бэлэн |
+| Жижиглэн POS | Бараа сонгох, төлөх, борлуулалтын жагсаалт | Бэлэн |
+| Үйлчилгээний POS | Ширээ, захиалга, төлөх | Бэлэн |
+| Өртөг зардал | Жор (BOM), үйлдвэрлэлийн захиалга, дуусгах | Бэлэн |
+| Тохиргоо | Харилцагч, дансны эхний үлдэгдэл, тайлангийн мөр, барааны эхний үлдэгдэл, үндсэн хөрөнгийн эхний үлдэгдэл — үүсгэх / засах / устгах | Бэлэн |
+| e-barimt | POS борлуулалтаас татварын баримт илгээх адаптер (`StubEbarimtAdapter`) | Загвар |
+
+Хүснэгтийн толгой болон төлөвийн утга (Ноорог, Батлагдсан гэх мэт) Монгол хэлээр харагдана.
+
+## Платформ
+
+| Платформ | Тайлбар |
+| --- | --- |
+| Web | Chrome (`flutter run -d chrome --web-port=8080`) |
+| Windows | Flutter desktop |
+| macOS | Flutter desktop |
+| iOS | Нэг код суурь |
+| Android | Нэг код суурь |
+
+## Технологи
+
+| Хэсэг | Стек |
+| --- | --- |
+| API | NestJS 11, Prisma 7, PostgreSQL |
+| Апп | Flutter (Material 3, Riverpod, go_router) |
+| Өгөгдөл | Docker Compose, порт **5433** (5432 эзэлсэн байж болно) |
+
+## Ажиллуулах
 
 ```bash
 docker compose up -d postgres
@@ -16,9 +49,9 @@ cd apps/api && pnpm install && pnpm prisma:migrate && pnpm prisma:seed && pnpm s
 cd apps/client && flutter pub get && flutter run -d chrome --web-port=8080
 ```
 
-Postgres is mapped to **5433** (5432 is often taken). Connection string is in `apps/api/.env`.
+Холболтын мөр `apps/api/.env` дотор байна. Жишээ: `apps/api/.env.example`.
 
-Desktop / mobile from the same client:
+Desktop / mobile:
 
 ```bash
 flutter run -d macos
@@ -27,21 +60,17 @@ flutter run -d ios
 flutter run -d android
 ```
 
-API base URL override:
+API хаяг солих:
 
 ```bash
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
 ```
 
-## Modules
+## Системийн функцийн скрипт
 
-Accounting journal, subledgers, IFRS-style reports, payroll + attendance, retail POS, F&B POS, production costing. e-barimt is a stub adapter (`StubEbarimtAdapter`) ready to swap for the live tax authority API.
-
-## Function script
-
-With the API running:
+API ажиллаж байхад бүх модулийг шалгана:
 
 ```bash
 pnpm functions
-# or: bash scripts/system-functions.sh
+# эсвэл: bash scripts/system-functions.sh
 ```
